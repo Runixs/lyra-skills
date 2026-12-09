@@ -1,29 +1,104 @@
 ---
 name: lyra-cli
-description: Operates Lyra from the command line - Projects, Workspaces, agent Sessions, terminals, workspace files and Git, the Inbox, Hosts, servers, credentials and Profiles, Jira and GitHub connections and issues, workflows, and serial ports - and installs Lyra's bundled skills. Use when asked to register a project, create or remove a workspace, open, prompt or close an agent session, read a workspace's files or Git state, start, type into, read or stop a shell terminal, attach to or split a terminal, connect a remote server, add or poll a Jira or GitHub connection, show or comment on an issue, save, run or inspect a workflow, open, read, write or wait on a board's serial port, or install a Lyra skill for an agent. To give an agent a task and get its result back, use lyra-orchestration instead.
-skillsVersion: 0.1.34
-minimumLyraVersion: 0.2.14
+description: Drives the Lyra app from the command line with `lyra` - projects, workspaces, agent sessions, terminals, files and Git, the Inbox, Hosts, settings, issues and automations. Use when the person asks for something in Lyra, such as making or removing a workspace, opening or reading a session or terminal, putting one below or beside this session, running something on another Host, changing a Lyra setting, or handing an issue to an agent. To give work to other agents and get results back, use lyra-orchestration.
 ---
 
-# Lyra CLI
+# Lyra from the command line
 
-The `lyra` command reads the installed guide when present. Before your
-first Lyra command in a conversation, run `lyra skills get lyra-cli` and follow
-it. When it names a reference for your next step, load only that one with
-`lyra skills get lyra-cli --reference <name>`.
+`lyra` talks to the engine of this machine. Every terminal Lyra opens has it on its PATH. If it is missing or cannot reach the engine, show the person the exact error and stop.
 
-A task Lyra typed into your terminal with a report footer, a "You have N Lyra
-messages" line, or several agent sessions to coordinate belong to the
-`lyra-orchestration` skill. A step of a workflow run, watching a run, and
-writing or drawing a workflow file belong to the `lyra-workflow` skill.
+- The installed `lyra` decides what exists. Before a command that is not below, run it with `--help`; never guess a flag.
+- Lines are tab-separated with the id first. Add `--json` when you need every field.
+- Use the ids a command printed. `lyra agent spawn` also takes a project or workspace by name, and `lyra workspace` a workspace by its name where only one has it; most others take only the id.
+- Every command takes `--host <host>` to act on another Host. `lyra host list` prints them.
+- Exit 0 worked, 1 failed and says why, 2 was called wrongly, 3 is not known: read the state, do not send it again.
 
-To give an agent a task and get its result back, use `lyra-orchestration`:
-`lyra worker start --workspace current --spec-file <task-file> --agent <agent> --json`.
-Do not substitute `session open` followed by `session prompt` for supervised dispatch.
+## Find things
 
-If `lyra` is missing or `skills get` fails, show the exact error to the person
-and stop. Unsure of a flag: add `--help` to that command; never guess one.
+```sh
+lyra search <text>
+lyra project list
+lyra workspace list
+lyra agent list
+lyra terminal list
+```
 
-This skill needs `lyra` 0.2.11 or later. If `lyra --version` reports a version
-below 0.2.11, read `guide.md` and the files under `references/` beside this file
-instead of running `skills get`.
+These print the rows of every connected Host. A row of another Host ends with `host <id>`: give that id with `--host` to every command about that row.
+
+## Workspaces
+
+A workspace is a branch with its own folder.
+
+```sh
+lyra project add <folder>
+lyra workspace create <project> <name> --base <branch>
+lyra workspace git <workspace>
+lyra workspace remove-check <workspace>
+lyra workspace remove <workspace>
+```
+
+Run `remove-check` first and tell the person what would be lost. `--discard-changes` and `--delete-branch` delete work: use them only when the person asked for exactly that.
+
+## Sessions and terminals
+
+```sh
+lyra agent profiles
+lyra agent spawn --profile <profile> --project <project> --workspace <name> "<task>"
+lyra agent read <agent> --conversation
+lyra agent read <agent> --screen
+lyra agent send <agent> "<words>"
+lyra agent stop <agent>
+lyra terminal open --dir <folder>
+lyra terminal write <terminal> "<command>" --enter
+lyra terminal read <terminal> --screen
+lyra terminal close <terminal>
+```
+
+An agent you spawn from a Lyra session reports to you: read lyra-orchestration before you start one. Type into, stop or close only what you started, unless the person names another.
+
+A long task or message goes through standard input: give `-` in its place.
+
+```sh
+lyra agent spawn --profile <profile> --dir <folder> - < task.md
+```
+
+## Below or beside this session
+
+"This session", "this terminal" and "here" mean the pane you run in. "Below" is `--beside down`, "beside" or "to the right" is `--beside right`. Open a new tab only when the person says tab.
+
+```sh
+lyra agent spawn --profile <profile> --beside down "<task>"
+```
+
+This one call starts the agent in your workspace and splits your own pane: do not look for your pane first.
+
+For a shell beside you, split your pane by hand. In `lyra tabs list`, your pane is the line that shows `agent:` or `shell:` with your `LYRA_TERMINAL`; its first three fields are the group, the tab and the pane.
+
+```sh
+lyra terminal open
+lyra tabs split <group> <tab> <pane> down --shell <terminal>
+```
+
+## What waits for the person
+
+```sh
+lyra inbox list
+lyra notice list
+```
+
+Show the person what is asked. Only the person answers it, in the Inbox: `lyra inbox answer` from your terminal is refused, also when they told you the answer.
+
+## Settings
+
+```sh
+lyra settings list
+lyra settings set <key> <value>
+lyra changes list
+```
+
+A change may wait for the person's yes in the Inbox. `lyra changes undo` takes one back.
+
+## More
+
+- Issues, pull requests and automations: `references/issues-and-automations.md`
+- Other machines: `references/hosts.md`
