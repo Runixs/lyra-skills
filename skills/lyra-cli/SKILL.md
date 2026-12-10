@@ -62,15 +62,19 @@ A long task or message goes through standard input: give `-` in its place.
 lyra agent spawn --profile <profile> --dir <folder> - < task.md
 ```
 
-## Below or beside this session
+## Where it works and where it shows
 
-"This session", "this terminal" and "here" mean the pane you run in. "Below" is `--beside down`, "beside" or "to the right" is `--beside right`. Open a new tab only when the person says tab.
+Two things, asked apart. Where an agent works is its folder: `--project` and `--workspace`, or `--dir`; with none of them it works in your workspace. "The same place", "here", "같은 위치" and "여기서" mean where it works: leave all three out. Where it shows is the screen: with nothing said, a tab behind yours in your own tab group.
+
+Split your pane only when the person says below, beside, to the right or split: "below" is `--beside down`, "beside" or "to the right" is `--beside right`.
 
 ```sh
 lyra agent spawn --profile <profile> --beside down "<task>"
 ```
 
-This one call starts the agent in your workspace and splits your own pane: do not look for your pane first.
+This one call starts the agent in your workspace and splits your own pane: do not look for your pane first. Every spawn says where the agent shows; a `warning:` line means the floating panel or no tab at all: tell the person.
+
+To take a pane out of a split and keep it, `lyra tabs pop` makes it a tab of its own; `lyra tabs close-pane` takes it out of its tab group.
 
 For a shell beside you, split your pane by hand. In `lyra tabs list`, your pane is the line that shows `agent:` or `shell:` with your `LYRA_TERMINAL`; its first three fields are the group, the tab and the pane.
 
