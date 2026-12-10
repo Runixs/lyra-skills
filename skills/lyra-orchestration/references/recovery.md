@@ -10,7 +10,7 @@ lyra workspace git <workspace>
 
 | What you see | Do |
 |---|---|
-| `ended`, work not finished | `lyra agent restart <agent>`: same id, same conversation. Then `lyra agent send <agent> "Go on with your task and report when it is done."` |
+| `ended`, work not finished | `lyra agent restart <agent>`: same id. It prints `continued`: the same conversation; then `lyra agent send <agent> "Go on with your task and report when it is done."` Or it prints `fresh`: the worker had no conversation yet, such as one whose end says `its first task was not typed`; it starts new with its task, so send nothing |
 | It ended again after one restart | Stop trying. Keep its workspace, tell the person the end reason and what is already done |
 | `ended (start-failed ...)` | Read its screen: `lyra agent read <agent> --screen`. Often a sign-in or a wrong argument; a sign-in is the person's |
 | `failed` with only an id | The program reported an error, such as a usage limit. Read it; send "Go on" once, or tell the person |
