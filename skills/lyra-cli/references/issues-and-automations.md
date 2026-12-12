@@ -4,6 +4,7 @@
 
 ```sh
 lyra integration list
+lyra integration presets
 lyra issue list --mine --state open
 lyra issue show <integration> <key>
 lyra issue comment <integration> <key> < comment.md
@@ -31,6 +32,7 @@ lyra automation create --project <project> --name "<name>" --profile <profile> -
 lyra automation templates
 lyra automation make --template lyra/weekday-review --project <project> --profile <profile>
 lyra automation run <automation>
+lyra automation try <automation> --issue <integration>:<key>
 lyra automation on <automation>
 lyra automation runs
 ```

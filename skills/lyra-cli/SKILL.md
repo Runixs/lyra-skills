@@ -100,8 +100,13 @@ Show the person what is asked. Only the person answers it, in the Inbox: `lyra i
 ```sh
 lyra settings list
 lyra settings set <key> <value>
+lyra settings suggestions
 lyra changes list
+lyra doctor
+lyra doctor --host <host>
 ```
+
+`lyra doctor` runs the environment checks the plugins list (a company build's), on this computer or the named Host, and prints each with what it saw.
 
 A change may wait for the person's yes in the Inbox. `lyra changes undo` takes one back.
 
