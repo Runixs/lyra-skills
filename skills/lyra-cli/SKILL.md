@@ -32,9 +32,12 @@ A workspace is a branch with its own folder.
 ```sh
 lyra project add <folder>
 lyra workspace create <project> <name> --base <branch>
+lyra workspace create <folder-group> <name>
+lyra workspace create <project> <name> --parent <workspace>
 lyra workspace git <workspace>
 lyra workspace remove-check <workspace>
 lyra workspace remove <workspace>
+lyra workspace remove <workspace> --unlink
 ```
 
 Run `remove-check` first and tell the person what would be lost. `--discard-changes` and `--delete-branch` delete work: use them only when the person asked for exactly that.
@@ -106,3 +109,4 @@ A change may wait for the person's yes in the Inbox. `lyra changes undo` takes o
 
 - Issues, pull requests and automations: `references/issues-and-automations.md`
 - Other machines: `references/hosts.md`
+- A view of the Projects list arranged the person's way: `references/explorers.md`
