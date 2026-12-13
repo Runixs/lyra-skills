@@ -110,6 +110,33 @@ lyra doctor --host <host>
 
 A change may wait for the person's yes in the Inbox. `lyra changes undo` takes one back.
 
+## Assets
+
+```sh
+lyra asset list
+lyra asset found
+lyra asset import <folder>
+lyra asset import <folder> --move
+lyra asset import <file.md>
+lyra asset import <settings.json>
+lyra asset assign <name> --global
+lyra asset assign <name> --this-host
+lyra asset assign <name> --project <project> --chosen
+lyra asset unassign <name> --project <project>
+lyra asset check
+lyra asset files <name>
+lyra asset file <name> <path>
+lyra asset check <name>
+lyra asset checked <name>
+lyra asset changes <name>
+lyra asset update <name>
+lyra asset copy <name> --to <host>
+lyra asset copy <name> --from <host> --replace
+lyra agent spawn --profile <profile> --asset <name> "<task>"
+```
+
+An asset is a skill Lyra keeps for agents on a Host, with where it came from and what it needs in its `lyra-asset.json`. `found` lists the skills in the agent programs' own folders that the list does not hold; `import` copies one in, and `--move` removes the original once the copy is whole. Ask the person before `--move`. An instruction is a `.md` file, named by the file; an MCP settings file (`.json` holding `mcpServers`) brings in each server as an asset of its own, leaving behind the values of its variables and headers, of its address's sign-in and query, and of a flag named like a token, key or secret, and naming each as a variable the Host must set; other arguments are kept as written. `--asset` gives an asset of the Host's list (a skill, an MCP server or an instruction) to a new session at start: Claude Code and OpenCode take every kind (OpenCode then starts on a private server of its own), Codex MCP servers and instructions; Antigravity takes every kind only after the person agrees, with `agree antigravity` (`--off` takes it back and removes the folder), that Lyra writes one folder of its own in its settings folder; ask the person before `agree`. Other programs, and Codex given a skill, refuse it. An assigned asset reaches every new session where it is assigned of a program that takes it, unless `--chosen`; the narrower assignment wins. `check` shows, a row per need, what each asset needs on the Host; a session is not started with an asset named at the spawn whose need is missing, and an assigned one is left out; `checked` prints the checks the Host kept of an asset, newest first. A skill brought in from a folder follows it: `list` says (newer) when the folder changed, `changes` lists the files that differ, and `update` takes them, keeping the asset's files before in its backup folder; ask the person before `update`. `copy` copies an asset from one Host's list into another's (this computer when `--from` or `--to` is left out); a different asset of the same name there is replaced only with `--replace`, which keeps the one there in its backup folder. Ask the person before `--replace`.
+
 ## More
 
 - Issues, pull requests and automations: `references/issues-and-automations.md`
