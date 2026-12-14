@@ -7,6 +7,7 @@ lyra integration list
 lyra integration presets
 lyra issue list --mine --state open
 lyra issue show <integration> <key>
+lyra workspace list --issue <integration>:<key>
 lyra issue comment <integration> <key> < comment.md
 lyra issue hand <integration> <key> --project <project> --profile <profile> --workspace <name> --message "<first message>"
 lyra issue hand <integration> <key> --project <project> --profile <profile> --workspace <workspace-id> --reuse-workspace --message "<first message>"
@@ -19,6 +20,8 @@ lyra workspace rerun <workspace> 48888948 --failed
 ```
 
 - `issue list` prints what Lyra last read; `--refresh` asks the service now.
+- `issue show` prints the issue and comments, then the linked workspaces with their names, ids, projects, Hosts and agent sessions with states. With `--json`, read `issue.workspaces[].sessions`. A null workspace Host means this machine.
+- `workspace list --issue` lists just the linked workspaces. Keep the whole key after the first colon, as in `tracker:team/repo#7`. Add `--project <id>` to narrow the list to one project.
 - `workspace checks` shows each GitHub Actions job of the pull request's last commit with its runner, its steps and the end of a failed job's log; GitHub gives a log only once its job has ended. `--recent` lists the repository's newest runs with their ids; `--run` shows one of them, and `rerun` starts one again by its id (48888948 above stands for one).
 - A comment, a pull request and a rerun are seen by others: do one only when the person asked for it.
 - `issue hand` makes a new workspace with its branch and worktree. With `--reuse-workspace` it makes none: `--workspace` is the id of a Ready workspace of `--project` (a folder group's too), and the agent starts there on its own, beside any agent already there. Give each hand-over its own `--request-id`; the same one again starts nothing more.

@@ -19,15 +19,18 @@ description: Drives the Lyra app from the command line with `lyra` - projects, w
 lyra search <text>
 lyra project list
 lyra workspace list
+lyra workspace list --issue <integration>:<key>
 lyra agent list
 lyra terminal list
 ```
 
 These print the rows of every connected Host. A row of another Host ends with `host <id>`: give that id with `--host` to every command about that row.
 
+To find the sessions working on an issue, run `lyra issue show <integration> <key>`. It lists each linked workspace and the state of each agent session in it.
+
 ## Workspaces
 
-A workspace is a branch with its own folder.
+A workspace can have its own worktree or share a folder with other workspaces in a folder group.
 
 ```sh
 lyra project add <folder>
@@ -102,6 +105,7 @@ lyra settings list
 lyra settings set <key> <value>
 lyra settings suggestions
 lyra changes list
+lyra problem list
 lyra doctor
 lyra doctor --host <host>
 ```
@@ -109,6 +113,8 @@ lyra doctor --host <host>
 `lyra doctor` runs the environment checks the plugins list (a company build's), on this computer or the named Host, and prints each with what it saw.
 
 A change may wait for the person's yes in the Inbox. `lyra changes undo` takes one back.
+
+`lyra problem` reads the problems the screen showed on this computer; `lyra problem show <number>` prints one with the engine's log lines before it; `lyra problem draft <number>` prints what a report would send, masked, and sends nothing.
 
 ## Assets
 

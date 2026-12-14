@@ -21,6 +21,7 @@ END
 
 - When that first check fails with `agent-waiter-unknown`, this is not a terminal of Lyra and no report would reach you: tell the person and stop.
 - The worker knows nothing of your conversation. Write the goal, the files it may change, how it is checked, and what to report. Lyra adds how to report.
+- If your rules name a role, pass it at spawn (for example, `--role Lead`) so the cards show it beside the agent's name.
 - Give the task in the spawn itself, a short one as `"<task>"`, a longer one as above. Do not write it to a file first or wrap it in `$(...)`: a line that does more than `lyra` may stop at a question to the person.
 - `--workspace` makes the workspace when the project has none of that name. Two agents that change files get two workspaces. An agent that only reads can share yours: leave out `--project` and `--workspace`. For work in no project, or when you run in the floating panel, name a folder with `--dir`: a folder in no project, other than the home folder itself, gives a worker that belongs to no workspace and opens in no tab. Where it works is not where it shows: with no `--beside` it shows as a tab behind yours in your tab group; the spawn says where, and a `warning:` line (the floating panel, no tab) is for the person.
 - `--model` takes a name from `lyra agent models <profile>`; another model, such as a reviewer's, is another `--profile` or `--model`.
