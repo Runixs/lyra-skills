@@ -1,6 +1,6 @@
 ---
 name: lyra-cli
-description: Drives the Lyra app from the command line with `lyra` - projects, workspaces, agent sessions, terminals, files and Git, the Inbox, Hosts, settings, issues and automations. Use when the person asks for something in Lyra, such as making or removing a workspace, opening or reading a session or terminal, putting one below or beside this session, running something on another Host, changing a Lyra setting, or handing an issue to an agent. To give work to other agents and get results back, use lyra-orchestration.
+description: Drives the Lyra app from the command line with `lyra` - projects, workspaces, agent sessions, terminals, files and Git, the Inbox, Hosts, settings, issues and automations. Use when the person asks for something in Lyra, such as switching a Host's agents or Profiles on or off, making or removing a workspace, opening or reading a session or terminal, putting one below or beside this session, running something on another Host, changing a Lyra setting, or handing an issue to an agent. To give work to other agents and get results back, use lyra-orchestration.
 ---
 
 # Lyra from the command line
@@ -45,10 +45,28 @@ lyra workspace remove <workspace> --unlink
 
 Run `remove-check` first and tell the person what would be lost. `--discard-changes` and `--delete-branch` delete work: use them only when the person asked for exactly that.
 
-## Sessions and terminals
+## Agents and Profiles on a Host
+
+To turn an agent or Profile on or off, use the first column of `profiles` on the chosen Host. Each detected program has a built-in Profile. Omit `--host` for this Host. For another Host, use its id from `lyra host list` throughout.
 
 ```sh
 lyra agent profiles
+lyra agent profiles --host <host>
+lyra agent switch <profile> off --host <host>
+lyra agent switch <profile> on --host <host>
+lyra agent set '<json>' --host <host>
+lyra agent copy <profile> <name> --host <host>
+lyra agent remove <profile> --host <host>
+lyra agent mode --host <host>
+```
+
+Check the row's `on` or `off` in the result. Switching off prevents new starts. Use `lyra agent stop` only to end a running session. Add `--previous <profile>` to `set` to edit. Removing a built-in Profile restores its defaults.
+
+`mode` shows the Host default for new sessions. Give it a mode to change that default only when asked. Your own grant decides what you can do. `plan` only reads, `ask` waits for the person in the Inbox, and `auto-edit` and `bypass` apply changes directly. See `lyra changes list --host <host>` on the Host you changed.
+
+## Sessions and terminals
+
+```sh
 lyra agent spawn --profile <profile> --project <project> --workspace <name> "<task>"
 lyra agent read <agent> --conversation
 lyra agent read <agent> --screen

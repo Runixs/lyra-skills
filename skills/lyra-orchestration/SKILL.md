@@ -11,6 +11,8 @@ An agent that was given its task by another agent follows the `[Lyra]` lines of 
 
 ## Start
 
+If the shell cannot find `lyra`, tell the person that the `lyra` command is missing from PATH and show the exact error. Explain that Lyra needs it to assign work and collect reports. Tell them to install the Lyra app and open a new terminal in it. On a Linux server, tell them to run the install script in the headless archive and add the Lyra home’s `bin` directory to PATH. Stop there. Do not use another tool to delegate the work.
+
 ```sh
 lyra orchestration check
 lyra agent profiles
