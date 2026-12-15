@@ -11,6 +11,7 @@ lyra orchestration task update t1 --state started --agent <agent>
 lyra orchestration task update t1 --state done
 lyra orchestration task update t1 --state failed --note "<reason>"
 lyra orchestration task update --end done --note "<result>"
+lyra orchestration task create "<task>" --due 2026-12-15T18:00:00+09:00 --max-tries 3
 ```
 
 1. Create the tasks, then start a worker for each one `--ready` prints, and mark it started.
@@ -18,5 +19,6 @@ lyra orchestration task update --end done --note "<result>"
 3. A report changes no task. Mark it done only after you checked it.
 4. A failed task blocks what comes after it. Set it back with `--state waiting` to try again.
 5. A gate is decided by the person: ask, then set it done with the answer as `--note`.
+6. `--due` only makes the list say `overdue`: nothing is stopped or started, so look and decide. `--max-tries` counts failed tries, not hand-overs; at the limit a retry is refused. Then stop and tell the person why it failed: only a person raises the limit.
 
 After your context was compacted or you were restarted, run `lyra orchestration task list` and `lyra agent list` first.

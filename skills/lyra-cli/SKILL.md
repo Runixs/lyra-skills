@@ -130,6 +130,8 @@ lyra doctor --host <host>
 
 `lyra doctor` runs the environment checks the plugins list (a company build's), on this computer or the named Host, and prints each with what it saw.
 
+`lyra plugin list` prints each plugin with where its program is and the commands it adds; a failed one with why and its last lines. A command a plugin added is typed after `lyra` by its name, `lyra plugin value <plugin>` prints what its program published last, and `lyra plugin reload <plugin>` starts its program again.
+
 A change may wait for the person's yes in the Inbox. `lyra changes undo` takes one back.
 
 `lyra problem` reads the problems the screen showed on this computer; `lyra problem show <number>` prints one with the engine's log lines before it; `lyra problem draft <number>` prints what a report would send, masked, and sends nothing.
