@@ -41,3 +41,5 @@ lyra automation runs
 ```
 
 A new automation is off. Run it once by hand, show the person the result, and switch it on when they say so.
+
+`automation try` runs real work. It can start an agent, create a workspace or send to running agents. Workflow comment steps keep the text without posting it. With `--issue`, use an issue Lyra has already read. A recognized agent gets the same issue details and lookup command at the end of its task as on an event.

@@ -1,6 +1,6 @@
 ---
 name: lyra-cli
-description: Drives the Lyra app from the command line with `lyra` - projects, workspaces, agent sessions, terminals, files and Git, the Inbox, Hosts, settings, issues and automations. Use when the person asks for something in Lyra, such as switching a Host's agents or Profiles on or off, making or removing a workspace, opening or reading a session or terminal, putting one below or beside this session, running something on another Host, changing a Lyra setting, or handing an issue to an agent. To give work to other agents and get results back, use lyra-orchestration.
+description: Drives the Lyra app from the command line with `lyra` - projects, workspaces, agent sessions, terminals, files and Git, the Inbox, Hosts, settings, issues and automations. Use when the person asks for something in Lyra, such as switching a Host's agents or Profiles on or off, making or removing a workspace, opening or reading a session or terminal, putting one below or beside this session, running something on another Host, changing a Lyra setting, looking at or working a web page in a browser tab, or handing an issue to an agent. To give work to other agents and get results back, use lyra-orchestration.
 ---
 
 # Lyra from the command line
@@ -168,3 +168,4 @@ An asset is a skill Lyra keeps for agents on a Host, with where it came from and
 - Issues, pull requests and automations: `references/issues-and-automations.md`
 - Other machines: `references/hosts.md`
 - A view of the Projects list arranged the person's way: `references/explorers.md`
+- Looking at and working a web page in a browser tab: `references/browser.md`
