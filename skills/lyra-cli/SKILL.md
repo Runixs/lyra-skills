@@ -1,6 +1,6 @@
 ---
 name: lyra-cli
-description: Drives the Lyra app from the command line with `lyra` - projects, workspaces, agent sessions, terminals, files and Git, the Inbox, Hosts, settings, issues and automations. Use when the person asks for something in Lyra, such as switching a Host's agents or Profiles on or off, making or removing a workspace, opening or reading a session or terminal, putting one below or beside this session, running something on another Host, changing a Lyra setting, looking at or working a web page in a browser tab, or handing an issue to an agent. To give work to other agents and get results back, use lyra-orchestration.
+description: Drives the Lyra app from the command line with `lyra` - projects, workspaces, agent sessions, terminals, files and Git, the Inbox, Hosts, settings, issues and automations. Use when the person asks for something in Lyra, such as switching a Host's agents or Profiles on or off, making or removing a workspace, opening or reading a session or terminal, putting one below or beside this session, running something on another Host, reaching a blocked HTTPS destination through the computer, forwarding a port, changing a Lyra setting, looking at or working a web page in a browser tab, or handing an issue to an agent. To give work to other agents and get results back, use lyra-orchestration.
 ---
 
 # Lyra from the command line
@@ -12,6 +12,13 @@ description: Drives the Lyra app from the command line with `lyra` - projects, w
 - Use the ids a command printed. `lyra agent spawn` also takes a project or workspace by name, and `lyra workspace` a workspace by its name where only one has it; most others take only the id.
 - Every command takes `--host <host>` to act on another Host. `lyra host list` prints them.
 - Exit 0 worked, 1 failed and says why, 2 was called wrongly, 3 is not known: read the state, do not send it again.
+
+## Which way does the connection go?
+
+- Restricted SSH Host → your computer → HTTPS destination. Use `lyra host egress` on the Host and list the exact destination on the agent's Profile.
+- Your computer → service on the SSH Host. Use `lyra host forward` on the computer.
+
+Read `references/hosts.md` for both directions, commands, limits and recovery.
 
 ## Find things
 
