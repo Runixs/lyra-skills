@@ -33,7 +33,7 @@ lyra terminal list
 
 These print the rows of every connected Host. A row of another Host ends with `host <id>`: give that id with `--host` to every command about that row.
 
-To find the sessions working on an issue, run `lyra issue show <integration> <key>`. It lists each linked workspace and the state of each agent session in it.
+To find the sessions working on an issue, run `lyra issue show <integration> <key>`. Use `--refresh` to read its current state. Use `lyra issue transitions <integration> <key>` for the Jira choices available now. The show command lists each linked workspace and the state of each agent session in it.
 
 ## Workspaces
 
