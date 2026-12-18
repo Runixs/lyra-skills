@@ -42,6 +42,7 @@ A workspace can have its own worktree or share a folder with other workspaces in
 ```sh
 lyra project add <folder>
 lyra workspace create <project> <name> --base <branch>
+lyra workspace create <project>
 lyra workspace create <folder-group> <name>
 lyra workspace create <project> <name> --parent <workspace>
 lyra workspace git <workspace>
@@ -49,6 +50,8 @@ lyra workspace remove-check <workspace>
 lyra workspace remove <workspace>
 lyra workspace remove <workspace> --unlink
 ```
+
+`workspace create <project>` with no name makes the workspace under a temporary name; Lyra renames it and its branch once, to fit the work started there.
 
 Run `remove-check` first and tell the person what would be lost. `--discard-changes` and `--delete-branch` delete work: use them only when the person asked for exactly that.
 

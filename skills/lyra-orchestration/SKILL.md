@@ -16,16 +16,19 @@ If the shell cannot find `lyra`, tell the person that the `lyra` command is miss
 ```sh
 lyra orchestration check
 lyra agent profiles
-lyra agent spawn --profile <profile> --project <project> --workspace <name> - <<'END'
+lyra agent spawn --profile <profile> - <<'END'
 <task>
 END
 ```
 
 - When that first check fails with `agent-waiter-unknown`, this is not a terminal of Lyra and no report would reach you: tell the person and stop.
 - The worker knows nothing of your conversation. Write the goal, the files it may change, how it is checked, and what to report. Lyra adds how to report.
+- With no `--project`, `--workspace` or `--dir` the worker works in your workspace: the same folder, branch and files as you. This is the usual place, also for several workers that change files, as long as each task names files no other agent changes.
+- Start a worker in a new workspace only when the person asks for one, or when two agents would change the same files or need different branches: `--project <project> --workspace <name>` makes the workspace `<name>`, with its own folder on a new branch of that name, when the project is a Git repository and has none of that name. With no name in mind, `--project <project> --new` makes one under a temporary name; Lyra renames it and its branch once, to fit the work, once the work has started, so keep the workspace id the spawn prints and use it instead of the name. In a folder group every workspace is the same folder, so a new workspace keeps no files apart there: give the agents different files, or let them work one after the other.
+- `--workspace <name>` of a workspace the project already has joins it: the worker works beside whoever works there. Lyra refuses no second agent in a workspace, so run `lyra workspace list` before you choose a name for a new one. The name of the branch the project's own folder is on names that folder.
 - If your rules name a role, pass it at spawn (for example, `--role Lead`) so the cards show it beside the agent's name.
 - Give the task in the spawn itself, a short one as `"<task>"`, a longer one as above. Do not write it to a file first or wrap it in `$(...)`: a line that does more than `lyra` may stop at a question to the person.
-- `--workspace` makes the workspace when the project has none of that name. Two agents that change files get two workspaces. An agent that only reads can share yours: leave out `--project` and `--workspace`. For work in no project, or when you run in the floating panel, name a folder with `--dir`: a folder in no project, other than the home folder itself, gives a worker that belongs to no workspace and opens in no tab. Where it works is not where it shows: with no `--beside` it shows as a tab behind yours in your tab group; the spawn says where, and a `warning:` line (the floating panel, no tab) is for the person.
+- For work in no project, or when you run in the floating panel, name a folder with `--dir`: a folder in no project, other than the home folder itself, gives a worker that belongs to no workspace and opens in no tab. Where it works is not where it shows: with no `--beside` it shows as a tab behind yours in your tab group; the spawn says where, and a `warning:` line (the floating panel, no tab) is for the person.
 - `--model` takes a name from `lyra agent models <profile>`; another model, such as a reviewer's, is another `--profile` or `--model`.
 - `--host <host>` starts it on another Host (`lyra host list`). From a workspace, with no `--dir`, it gets a new workspace of the same project there, started from your branch: push the branch first, since that Host sees only what was pushed and fetched there, or name another start with `--base`. When Lyra says the project is not on that Host, run the `lyra --host <host> project clone` line it prints, with a folder there, and spawn again; do not ask the person first.
 - Leave out `--mode` even for file edits unless the person asked for a specific mode for that worker. Lyra uses the mode the person set in the agent's Profile or, if none is set there, the Host default. Lyra never grants a worker a wider mode than yours.
@@ -54,7 +57,7 @@ Each line of a check is printed once and names the command to run next, so act o
 
 ## Read a worker's files
 
-Its workspace is another folder, so your own file tools, `cd` and `git` may ask for permission there. Read it through Lyra, by the name you gave the workspace:
+A worker in your workspace changes the files you see. A worker in a workspace of its own in a Git repository works in another folder, so your own file tools, `cd` and `git` may ask for permission there. Read it through Lyra, by the name you gave the workspace:
 
 ```sh
 lyra workspace git <workspace>
