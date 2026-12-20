@@ -117,6 +117,16 @@ lyra terminal open
 lyra tabs split <group> <tab> <pane> down --shell <terminal>
 ```
 
+## Room left
+
+```sh
+lyra status
+lyra --json status
+lyra status --host <host>
+```
+
+`lyra status` prints each Host's sessions by state, memory, processor, disks, workspace sizes and each agent program's 5-hour and weekly use per account. A limit that could not be read says why and has no number; do not guess one. Before starting several sessions, pick the Host and program with room. `lyra mcp-server` offers the same as the read-only MCP tool `lyra_status`, for a program that reads tools rather than commands.
+
 ## What waits for the person
 
 ```sh
