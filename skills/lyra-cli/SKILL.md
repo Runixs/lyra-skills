@@ -43,7 +43,7 @@ A workspace can have its own worktree or share a folder with other workspaces in
 lyra project add <folder>
 lyra workspace create <project> <name> --base <branch>
 lyra workspace create <project>
-lyra workspace create <folder-group> <name>
+lyra workspace create <folder-group> [<name>]
 lyra workspace create <project> <name> --parent <workspace>
 lyra workspace git <workspace>
 lyra workspace remove-check <workspace>
@@ -51,7 +51,7 @@ lyra workspace remove <workspace>
 lyra workspace remove <workspace> --unlink
 ```
 
-`workspace create <project>` with no name makes the workspace under a temporary name; Lyra renames it and its branch once, to fit the work started there.
+`workspace create <project>` with no name makes the workspace under a temporary name; Lyra renames it once to fit the work started there. In a worktree Lyra also renames the branch. A folder group starts empty and shares its folder across workspaces.
 
 Run `remove-check` first and tell the person what would be lost. `--discard-changes` and `--delete-branch` delete work: use them only when the person asked for exactly that.
 
@@ -73,6 +73,19 @@ lyra agent mode --host <host>
 Check the row's `on` or `off` in the result. Switching off prevents new starts. Use `lyra agent stop` only to end a running session. Add `--previous <profile>` to `set` to edit. Removing a built-in Profile restores its defaults.
 
 `mode` shows the Host default for new sessions. Give it a mode to change that default only when asked. Your own grant decides what you can do. `plan` only reads, `ask` waits for the person in the Inbox, and `auto-edit` and `bypass` apply changes directly. See `lyra changes list --host <host>` on the Host you changed.
+
+## Roles
+
+A role is what a session is for, apart from the Profile that runs it: its instructions, what it may write and which roles it may start.
+
+```sh
+lyra role list
+lyra role set '<json>'
+lyra role remove <role>
+lyra agent spawn --role <role> --dir <folder> "<task>"
+```
+
+Add, change or remove a role only when the person asks. A session that has a role cannot.
 
 ## Sessions and terminals
 
@@ -125,7 +138,7 @@ lyra --json status
 lyra status --host <host>
 ```
 
-`lyra status` prints each Host's sessions by state, memory, processor, disks, workspace sizes and each agent program's 5-hour and weekly use per account. A limit that could not be read says why and has no number; do not guess one. Before starting several sessions, pick the Host and program with room. `lyra mcp-server` offers the same as the read-only MCP tool `lyra_status`, for a program that reads tools rather than commands.
+`lyra status` prints each Host's sessions by state, memory, processor, disks, workspace sizes and each agent program's 5-hour and weekly use per account. A limit that could not be read says why and has no number; do not guess one. Where a plugin shows usage, a `usage` line with what it published stands in place of the programs' limits. Before starting several sessions, pick the Host and program with room. `lyra mcp-server` offers the same as the read-only MCP tool `lyra_status`, for a program that reads tools rather than commands.
 
 ## What waits for the person
 

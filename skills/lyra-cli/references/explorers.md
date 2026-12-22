@@ -15,7 +15,7 @@ The file is one JSON object. Every part may be left out.
 For example, workspaces that have an issue, grouped by issue and then project: `{"levels": ["issue", "project"], "filter": {"withIssue": true}, "order": "urgent", "fields": ["branch", "pull"], "children": true}`
 
 - `levels`: the grouping from the outside in, at most three of `host`, `project`, `issue`, `state` (the most urgent state among a workspace's sessions), `pull` (the state of the branch's pull request). None gives one flat list of workspaces.
-- `filter`: `projects` and `hosts` by id or name; `withIssue` and `withSessions` take `true` (only those with) or `false` (only those without).
+- `filter`: `projects` and `hosts` by id or name; `withIssue` and `withSessions` take `true` (only those with) or `false` (only those without); a session a reboot cut off counts as one.
 - `order`: `own` (the order the person gave the list), `name`, `recent` or `urgent` (what waits for the person first).
 - `fields`: what each workspace's row shows beside its name: `branch`, `issue`, `pull`, `host`, `project`.
 - `children`: `true` draws a worktree under the folder group's workspace it was made from.
