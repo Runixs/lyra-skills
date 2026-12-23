@@ -51,9 +51,9 @@ lyra workspace remove <workspace>
 lyra workspace remove <workspace> --unlink
 ```
 
-`workspace create <project>` with no name makes the workspace under a temporary name; Lyra renames it once to fit the work started there. In a worktree Lyra also renames the branch. A folder group starts empty and shares its folder across workspaces.
+You know the work, so give the workspace its name: two to four English words in lower case joined by hyphens, first the verb that says what is done, then the thing it is done to: `fix-login-expiry`, `speed-up-search`, `add-order-csv-export`, `review-engine-locks`; not `task-1`, `login` or a sentence. In a repository it is also the branch's name. `workspace create <project>` with no name is for work that is not known yet: it makes the workspace under a temporary name, and Lyra renames it, and its branch if it has one, once, when the first session there has said what the work is. A folder group starts empty and shares its folder across workspaces.
 
-Run `remove-check` first and tell the person what would be lost. `--discard-changes` and `--delete-branch` delete work: use them only when the person asked for exactly that.
+Run `remove-check` first and tell the person what would be lost. `--discard-changes`, `--discard-submodule-commits` and `--delete-branch` delete work: use them only when the person asked for exactly that.
 
 ## Agents and Profiles on a Host
 
