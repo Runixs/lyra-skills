@@ -155,7 +155,7 @@ lyra inbox list
 lyra notice list
 ```
 
-Show the person what is asked. Only the person answers it, in the Inbox: `lyra inbox answer` from your terminal is refused, also when they told you the answer.
+Show the person what is asked. Only the person answers it, in the Inbox: `lyra inbox answer`, `lyra automation run-answer` and keys typed into a session that waits are refused from an agent, inside Lyra or outside, also when they told you the answer.
 
 ## Settings
 

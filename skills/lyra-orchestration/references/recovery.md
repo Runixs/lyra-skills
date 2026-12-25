@@ -10,7 +10,7 @@ lyra workspace git <workspace>
 
 | What you see | Do |
 |---|---|
-| `ended`, work not finished | `lyra agent restart <agent>`: it stays the same session. It prints `continued`: the same conversation; then `lyra agent send <agent> "Go on with your task and report when it is done."` Or it prints `fresh`: the worker had no conversation yet, such as one whose end says `its first task was not typed`; it starts new with its task, so send nothing |
+| `ended`, work not finished | `lyra agent restart <agent>`: it stays the same session. It prints `continued`: the same conversation; then `lyra agent send <agent> "Go on with your task and report when it is done."` Or it prints `fresh`: the worker had no conversation yet, such as one whose end says `its first task was not typed`; it starts new with its task, so send nothing. When the line also says `a fresh conversation: the earlier one could not be continued`, it knows nothing of its task nor of how to report: send it the task again, tell it to look first at what is already done, and to report at the end with `lyra orchestration send --type done "<what it did>"` |
 | It ended again after one restart | Stop trying. Keep its workspace, tell the person the end reason and what is already done |
 | `ended (start-failed ...)` | Read its screen: `lyra agent read <agent> --screen`. Often a sign-in or a wrong argument; a sign-in is the person's |
 | `failed` with no report | The program reported an error, such as a usage limit. Read it; send "Go on" once, or tell the person |

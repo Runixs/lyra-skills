@@ -43,7 +43,8 @@ END
 An empty `role list`, or one where no role fits, is fine: leave `--role` out, and the worker is an ordinary one.
 
 - When that first check fails with `agent-waiter-unknown`, this is not a terminal of Lyra and no report would reach you: tell the person and stop.
-- The worker knows nothing of your conversation. Write the goal, the files it may change, how it is checked, and what to report. Lyra adds how to report.
+- The worker knows nothing of your conversation. Its first line says in one sentence what this worker brings back: Lyra shows that line, with the name, to the other workers. Then write the goal, the files it may change, how it is checked, what it may decide itself and what it has to ask. Lyra adds how to report.
+- Lyra tells each worker which others you have at work and on what, also when one joins later, and they write to each other without you. When two parts connect, say in both tasks which worker decides the shape between them, such as the fields of an answer or a file's format: the one who makes it. Workers whose parts do not connect need no word about it.
 - `--name` is what the person sees the worker called, in the lists, the tabs and every line about it: two or three words for its work, unlike every other session's, such as `login tests`. Commands take that name in place of `<agent>`; when two sessions share one, Lyra refuses it and prints both.
 - With no `--project`, `--workspace` or `--dir` the worker works in your workspace: the same folder, branch and files as you. This is the usual place, also for several workers that change files, as long as each task names files no other agent changes.
 - Start a worker in a new workspace only when the person asks for one, or when two agents would change the same files or need different branches: `--project <project> --workspace <name>` makes the workspace `<name>`, with its own folder on a new branch of that name, when the project is a Git repository and has none of that name. You know the worker's task, so give the name yourself: two to four English words in lower case joined by hyphens, first the verb that says what is done, then the thing it is done to: `fix-login-expiry`, `speed-up-search`, `add-order-csv-export`; not `worker-2`, `login` or a sentence. `--project <project> --new` is for a task that does not say yet what the work is: it makes one under a temporary name, which Lyra changes once, with its branch, if any, when the work has said it, so reach it with the `its files:` command the spawn prints instead of the name. In a folder group every workspace is the same folder, so a new workspace keeps no files apart there: give the agents different files, or let them work one after the other.
@@ -75,7 +76,7 @@ Never loop over `agent list`, `agent read` or sleep. Only when you must go on in
 
 Each line of a check is printed once and names the command to run next, so act on every line before you end the turn. What a line cannot tell you:
 
-- A report is the worker's word. Look at the work yourself before you pass it on.
+- A report is the worker's word. Look at the work yourself before you pass it on. It names what came out other than first asked or agreed: check that the other parts still fit it, and tell the person when it changes what they asked for.
 - A question whose answer is the person's choice: ask the person first, then reply.
 - `waiting`: the worker asks for a permission or an answer. Tell the person what `lyra inbox list` shows; only they answer it, in the Inbox.
 - `ended`, `failed` without a report, or `not-observed`: read `references/recovery.md` before you restart anything; `lyra skills show lyra-orchestration` prints it too.
