@@ -1,6 +1,6 @@
 ---
 name: lyra-cli
-description: Drives the Lyra app from the command line with `lyra` - projects, workspaces, agent sessions, terminals, files and Git, the Inbox, Hosts, settings, issues and automations. Use when the person asks for something in Lyra, such as switching a Host's agents or Profiles on or off, making or removing a workspace, opening or reading a session or terminal, putting one below or beside this session, running something on another Host, reaching a blocked HTTPS destination through the computer, forwarding a port, changing a Lyra setting, looking at or working a web page in a browser tab, or handing an issue to an agent. To give work to other agents and get results back, use lyra-orchestration.
+description: Drives the Lyra app from the command line with `lyra` - projects, workspaces, agent sessions, terminals, files and Git, the Inbox, Hosts, settings, issues and automations. Use when the person asks for something in Lyra, such as switching a Host's agents or Profiles on or off, making or removing a workspace, opening or reading a session or terminal, putting one below or beside this session, running something on another Host, reaching a blocked HTTPS destination through the computer, forwarding a port, changing a Lyra setting, looking at or working a web page in a browser tab, or handing an issue to an agent. To give work to other agents and get results back, or to go on with the work of an earlier orchestrator session, use lyra-orchestration.
 ---
 
 # Lyra from the command line
@@ -8,8 +8,9 @@ description: Drives the Lyra app from the command line with `lyra` - projects, w
 `lyra` talks to the engine of this machine. Every terminal Lyra opens has it on its PATH. If it is missing or cannot reach the engine, show the person the exact error and stop.
 
 - The installed `lyra` decides what exists. Before a command that is not below, run it with `--help`; never guess a flag.
-- Lines are tab-separated with the id first. Add `--json` when you need every field.
-- Use the ids a command printed. `lyra agent spawn` also takes a project or workspace by name, and `lyra workspace` a workspace by its name where only one has it; most others take only the id.
+- Lines are tab-separated. A line about a session starts with its name, and its id is only in the command at the end; most other lines start with the id. Add `--json` when you need every field.
+- To the person, speak of a session by its name and its work; tell an id only when they ask for it.
+- A command that takes a session takes its name too, when only one session has it, and its id always. `lyra agent spawn` also takes a project or workspace by name, and `lyra workspace` a workspace by its name where only one has it; most others take only the id.
 - Every command takes `--host <host>` to act on another Host. `lyra host list` prints them.
 - Exit 0 worked, 1 failed and says why, 2 was called wrongly, 3 is not known: read the state, do not send it again.
 
@@ -31,7 +32,7 @@ lyra agent list
 lyra terminal list
 ```
 
-These print the rows of every connected Host. A row of another Host ends with `host <id>`: give that id with `--host` to every command about that row.
+These print the rows of every connected Host. A row of another Host says `host <id>`, and one about a session holds it in its command: give that id with `--host` to every command about that row.
 
 To find the sessions working on an issue, run `lyra issue show <integration> <key>`. Use `--refresh` to read its current state. Use `lyra issue transitions <integration> <key>` for the Jira choices available now. The show command lists each linked workspace and the state of each agent session in it.
 
@@ -46,12 +47,16 @@ lyra workspace create <project>
 lyra workspace create <folder-group> [<name>]
 lyra workspace create <project> <name> --parent <workspace>
 lyra workspace git <workspace>
+lyra workspace memo <workspace>
+lyra workspace memo <workspace> --from <new-file> --base <file-as-printed>
 lyra workspace remove-check <workspace>
 lyra workspace remove <workspace>
 lyra workspace remove <workspace> --unlink
 ```
 
 You know the work, so give the workspace its name: two to four English words in lower case joined by hyphens, first the verb that says what is done, then the thing it is done to: `fix-login-expiry`, `speed-up-search`, `add-order-csv-export`, `review-engine-locks`; not `task-1`, `login` or a sentence. In a repository it is also the branch's name. `workspace create <project>` with no name is for work that is not known yet: it makes the workspace under a temporary name, and Lyra renames it, and its branch if it has one, once, when the first session there has said what the work is. A folder group starts empty and shares its folder across workspaces.
+
+A workspace's memo is one Markdown text a person writes beside the work, in 메모 of the side panel. Read it when the person speaks of the memo, and change it only when they ask. Keep it with `lyra workspace memo <workspace> > <file>` and give that file as `--base`: a memo changed since then is not written over, so read it again and put your change into the new text.
 
 Run `remove-check` first and tell the person what would be lost. `--discard-changes`, `--discard-submodule-commits` and `--delete-branch` delete work: use them only when the person asked for exactly that.
 
@@ -76,7 +81,7 @@ Check the row's `on` or `off` in the result. Switching off prevents new starts. 
 
 ## Roles
 
-A role is what a session is for, apart from the Profile that runs it: its instructions, what it may write and which roles it may start.
+A role is a template for a session, apart from the Profile that runs it: when to use it, its instructions, what it may write and its usual Profile, model and effort. A session starts with a role or without one, and may start others either way.
 
 ```sh
 lyra role list
@@ -85,13 +90,16 @@ lyra role remove <role>
 lyra agent spawn --role <role> --dir <folder> "<task>"
 ```
 
-Add, change or remove a role only when the person asks. A session that has a role cannot.
+Add, change or remove a role only when the person asks.
 
 ## Sessions and terminals
 
 ```sh
+lyra agent spawn --profile <profile> --name "<name>" "<task>"
 lyra agent spawn --profile <profile> --project <project> --workspace <name> "<task>"
+lyra agent rename <agent> "<name>"
 lyra agent read <agent> --conversation
+lyra agent read <agent> --conversation --earlier 1
 lyra agent read <agent> --screen
 lyra agent send <agent> "<words>"
 lyra agent stop <agent>
@@ -101,7 +109,7 @@ lyra terminal read <terminal> --screen
 lyra terminal close <terminal>
 ```
 
-An agent you spawn from a Lyra session reports to you: read lyra-orchestration before you start one. Type into, stop or close only what you started, unless the person names another.
+`--earlier 1` reads the conversation a session was in before it was cleared. Without `--profile` a spawn from a session runs on that session's own Profile. An agent you spawn from a Lyra session reports to you: read lyra-orchestration before you start one. Type into, stop or close only what you started, unless the person names another.
 
 A long task or message goes through standard input: give `-` in its place.
 

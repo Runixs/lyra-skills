@@ -10,14 +10,15 @@ lyra workspace git <workspace>
 
 | What you see | Do |
 |---|---|
-| `ended`, work not finished | `lyra agent restart <agent>`: same id. It prints `continued`: the same conversation; then `lyra agent send <agent> "Go on with your task and report when it is done."` Or it prints `fresh`: the worker had no conversation yet, such as one whose end says `its first task was not typed`; it starts new with its task, so send nothing |
+| `ended`, work not finished | `lyra agent restart <agent>`: it stays the same session. It prints `continued`: the same conversation; then `lyra agent send <agent> "Go on with your task and report when it is done."` Or it prints `fresh`: the worker had no conversation yet, such as one whose end says `its first task was not typed`; it starts new with its task, so send nothing |
 | It ended again after one restart | Stop trying. Keep its workspace, tell the person the end reason and what is already done |
 | `ended (start-failed ...)` | Read its screen: `lyra agent read <agent> --screen`. Often a sign-in or a wrong argument; a sign-in is the person's |
-| `failed` with only an id | The program reported an error, such as a usage limit. Read it; send "Go on" once, or tell the person |
+| `failed` with no report | The program reported an error, such as a usage limit. Read it; send "Go on" once, or tell the person |
 | `not-observed` | Lyra cannot tell its state. Read the screen; do not call it dead |
 | Working for a long time | Silence is not failure. Read it once; ask it with `lyra agent send` only when it is clearly stuck |
 | Its Host is not connected in `lyra host list` | The worker goes on there, and its report comes when the Host is back. Do not start a second one. Tell the person |
 
+- The session that gave out the work ended, not a worker: a new session goes on in its place with `lyra orchestration take-over`; only when the person wants the old one itself back, restart it.
 - Never start a replacement while the first may still write to the same workspace. `lyra agent stop <agent>` first, and see that it says `stopped`.
 - A send that exits 3 may have arrived: read the agent before you send again.
 - A spawn whose answer was lost: run it again with the same `--request-id`. Give one from the start when that matters.

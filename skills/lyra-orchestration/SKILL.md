@@ -1,6 +1,6 @@
 ---
 name: lyra-orchestration
-description: Gives work to other agent sessions in Lyra and gets their results back. Use when the person asks to split work, run agents in parallel, have another agent do or review something and report back, or run work on another Host; or when a line that starts with "Lyra:" and ends with "Run lyra orchestration check to read it." appears.
+description: Gives work to other agent sessions in Lyra and gets their results back. Use when the person asks to split work, run agents in parallel, have another agent do or review something and report back, or run work on another Host; or when the person asks this session to go on with an earlier orchestrator or lead ("resume orchestrator", "take over", "이어받아"), or to start an ended one again ("restart", "다시 켜줘"); or when a line that starts with "Lyra:" and ends with "Run lyra orchestration check to read it." appears.
 ---
 
 # Give work to other agents in Lyra
@@ -9,32 +9,59 @@ You stay responsible for the result. Work that takes you a few minutes, do yours
 
 An agent that was given its task by another agent follows the `[Lyra]` lines of its first message; it needs this skill only when that task asks it to start agents of its own.
 
+## Go on with an earlier session's work
+
+A session that gave out work was closed, or its conversation was cleared, and its workers may still run. The person's words say which of two things they want:
+
+| The person says | They mean | Do |
+|---|---|---|
+| "resume orchestrator", "take over", "go on with its work", "이어받아", "이어서 해줘" | **this** session goes on in its place; the old one stays as it is | `lyra orchestration take-over` |
+| "restart the orchestrator", "start it again", "다시 켜줘", "되살려줘" | the **old** session itself runs again; this one takes nothing | find it with `lyra agent list`, then `lyra agent restart <agent>` |
+
+For the first, never run `lyra agent restart` and start no new workers. `lyra orchestration take-over` moves the workers on every Host, what they report and ask, and the task list to you at once; the workers notice nothing. After your own conversation was cleared it prints "your own work" instead: you were that session, so nothing moved and there is no other one to name. Then, before anything else:
+
+1. Read all it printed. Run `lyra orchestration check` when it names unread ones, and the `lyra agent read` line it gives: the end of the earlier conversation holds what the person decided.
+2. Tell the person in a few lines: whose work you took over, by that session's name, or that you go on with your own, which workers run and on what, what was reported or asked, and what comes next.
+3. Go on from there: answer the questions, check the reports, start what waits. Start nothing twice.
+
+For the second, tell the person which session runs again and that it goes on in its own tab, where it reads by itself what waited for it.
+
+When `take-over` took nothing and lists several sessions, name them to the person, with what each one's workers do when two share a name, ask which one they mean, and run the command of that line. A line that names another Host is taken over only by a session opened there: tell the person.
+
 ## Start
 
 If the shell cannot find `lyra`, tell the person that the `lyra` command is missing from PATH and show the exact error. Explain that Lyra needs it to assign work and collect reports. Tell them to install the Lyra app and open a new terminal in it. On a Linux server, tell them to run the install script in the headless archive and add the Lyra home’s `bin` directory to PATH. Stop there. Do not use another tool to delegate the work.
 
 ```sh
 lyra orchestration check
-lyra agent profiles
-lyra agent spawn --profile <profile> - <<'END'
+lyra role list
+lyra agent spawn --role <role> --name "<name>" - <<'END'
 <task>
 END
 ```
 
+An empty `role list`, or one where no role fits, is fine: leave `--role` out, and the worker is an ordinary one.
+
 - When that first check fails with `agent-waiter-unknown`, this is not a terminal of Lyra and no report would reach you: tell the person and stop.
 - The worker knows nothing of your conversation. Write the goal, the files it may change, how it is checked, and what to report. Lyra adds how to report.
+- `--name` is what the person sees the worker called, in the lists, the tabs and every line about it: two or three words for its work, unlike every other session's, such as `login tests`. Commands take that name in place of `<agent>`; when two sessions share one, Lyra refuses it and prints both.
 - With no `--project`, `--workspace` or `--dir` the worker works in your workspace: the same folder, branch and files as you. This is the usual place, also for several workers that change files, as long as each task names files no other agent changes.
-- Start a worker in a new workspace only when the person asks for one, or when two agents would change the same files or need different branches: `--project <project> --workspace <name>` makes the workspace `<name>`, with its own folder on a new branch of that name, when the project is a Git repository and has none of that name. You know the worker's task, so give the name yourself: two to four English words in lower case joined by hyphens, first the verb that says what is done, then the thing it is done to: `fix-login-expiry`, `speed-up-search`, `add-order-csv-export`; not `worker-2`, `login` or a sentence. `--project <project> --new` is for a task that does not say yet what the work is: it makes one under a temporary name, which Lyra changes once, with its branch, if any, when the work has said it, so keep the workspace id the spawn prints and use it instead of the name. In a folder group every workspace is the same folder, so a new workspace keeps no files apart there: give the agents different files, or let them work one after the other.
+- Start a worker in a new workspace only when the person asks for one, or when two agents would change the same files or need different branches: `--project <project> --workspace <name>` makes the workspace `<name>`, with its own folder on a new branch of that name, when the project is a Git repository and has none of that name. You know the worker's task, so give the name yourself: two to four English words in lower case joined by hyphens, first the verb that says what is done, then the thing it is done to: `fix-login-expiry`, `speed-up-search`, `add-order-csv-export`; not `worker-2`, `login` or a sentence. `--project <project> --new` is for a task that does not say yet what the work is: it makes one under a temporary name, which Lyra changes once, with its branch, if any, when the work has said it, so reach it with the `its files:` command the spawn prints instead of the name. In a folder group every workspace is the same folder, so a new workspace keeps no files apart there: give the agents different files, or let them work one after the other.
 - `--workspace <name>` of a workspace the project already has joins it: the worker works beside whoever works there. Lyra refuses no second agent in a workspace, so run `lyra workspace list` before you choose a name for a new one. The name of the branch the project's own folder is on names that folder.
-- `--role <role>` starts the worker with a role of that Host (`lyra role list`): its instructions, its limits, and the Profile and model it usually runs with, so `--profile` may be left out. A role the Host does not have is refused. When your own first message says which roles you may start, a start without one of them is refused too.
+- `--role <role>` starts the worker with a role of that Host: its instructions, its limits, and the Profile, model, effort and mode it usually runs with. Read each role's line on when to use it and take the one that fits the task. When the person writes `@` and a role's name, start a worker with that role for that part; do not do it yourself. A role the Host does not have is refused. Having a role yourself changes nothing about whom you may start.
+- `--profile`, `--model`, `--effort` and `--mode` each replace what the role says, for this worker alone. With another `--profile` the role's model and effort are left out, since they were chosen for its own. With no `--profile` and none in the role, the worker runs on your own Profile; `lyra agent profiles` lists the others.
 - Give the task in the spawn itself, a short one as `"<task>"`, a longer one as above. Do not write it to a file first or wrap it in `$(...)`: a line that does more than `lyra` may stop at a question to the person.
 - For work in no project, or when you run in the floating panel, name a folder with `--dir`: a folder in no project, other than the home folder itself, gives a worker that belongs to no workspace and opens in no tab. Where it works is not where it shows: with no `--beside` it shows as a tab behind yours in your tab group; the spawn says where, and a `warning:` line (the floating panel, no tab) is for the person.
 - `--model` takes a name from `lyra agent models <profile>`; another model, such as a reviewer's, is another `--profile` or `--model`.
-- `--host <host>` starts it on another Host (`lyra host list`). From a workspace, with no `--dir`, it gets a new workspace of the same project there, started from your branch: push the branch first, since that Host sees only what was pushed and fetched there, or name another start with `--base`. When Lyra says the project is not on that Host, run the `lyra --host <host> project clone` line it prints, with a folder there, and spawn again; do not ask the person first.
+- `--host <host>` starts it on another Host; `<host>` is its id in `lyra host list`, not its name. From a workspace, with no `--dir`, it gets a new workspace of the same project there, started from your branch: push the branch first, since that Host sees only what was pushed and fetched there, or name another start with `--base`. When Lyra says the project is not on that Host, run the `lyra --host <host> project clone` line it prints, with a folder there, and spawn again; do not ask the person first.
 - Leave out `--mode` even for file edits unless the person asked for a specific mode for that worker. Lyra uses the mode the person set in the agent's Profile or, if none is set there, the Host default. Lyra never grants a worker a wider mode than yours.
 - If Lyra refuses `--mode` or `--model`, tell the person which setting it refused and why.
 - `--keep-open` keeps it after its report, for a follow-up by you or the person.
-- Start every worker that can start now, each with its own command, before you wait. Keep the ids.
+- Start every worker that can start now, each with its own command, before you wait.
+
+## Tell the person
+
+Speak of a session by its name and its work: "login tests is running the test suite". An id such as `a02fbf4b4b3` means nothing to a person: it belongs in the commands you run, and you tell it only when they ask for it. The same holds for tasks, mail, workspaces and Hosts.
 
 ## Wait
 
@@ -72,7 +99,7 @@ lyra agent send <agent> "<more work>"
 lyra agent stop <agent>
 ```
 
-`agent send` types into the worker now. When all is in, tell the person what each worker did, what you checked yourself, and which workspaces are left. Remove a workspace only when its work is merged or the person says so.
+`agent send` types into the worker now. The answer to a question sent this way is no report: wait as above, and when the line says its turn ended, read the answer with the `lyra agent read <agent> --conversation` it names; without `--conversation` you may not see it. When all is in, tell the person what each worker did, what you checked yourself, and which workspaces are left. Remove a workspace only when its work is merged or the person says so.
 
 ## More
 

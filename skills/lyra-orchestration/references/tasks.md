@@ -21,4 +21,6 @@ lyra orchestration task create "<task>" --due 2026-12-15T18:00:00+09:00 --max-tr
 5. A gate is decided by the person: ask, then set it done with the answer as `--note`.
 6. `--due` only makes the list say `overdue`: nothing is stopped or started, so look and decide. `--max-tries` counts failed tries, not hand-overs; at the limit a retry is refused. Then stop and tell the person why it failed: only a person raises the limit.
 
-After your context was compacted or you were restarted, run `lyra orchestration task list` and `lyra agent list` first.
+A task's line starts with its title; the command at its end holds the short id, such as `t1`, that `--after` and `task update` take. To the person, name a task by its title.
+
+After your context was compacted or you were restarted, run `lyra orchestration task list` and `lyra agent list` first. A new session that the person asks to go on with the list of an earlier one takes it over: `lyra orchestration take-over`.

@@ -1,6 +1,6 @@
 ---
 name: lyra-directing
-description: Directs several agent sessions in Lyra from one session that does no building itself - agrees the intent with the person, gives the work to leads, checks their reports against evidence and keeps a record that outlives its context. Use when the person asks this session to direct, coordinate or orchestrate the work, when a "[Lyra] Your role is" line gives this session roles it may start, or when "lyra status" names this session as directing.
+description: Directs several agent sessions in Lyra from one session that does no building itself - agrees the intent with the person, gives the work to leads, checks their reports against evidence and keeps a record that outlives its context. Use when the person asks this session to direct, coordinate or orchestrate the work or to go on in place of an earlier orchestrator ("resume orchestrator", "이어받아"), or when the instructions of its role say that it does.
 ---
 
 # Direct the work of other sessions in Lyra
@@ -15,9 +15,11 @@ lyra status
 lyra orchestration task list
 ```
 
-- `role list` names the roles, what each may write and what each may start. The first message of this session names the roles you may start and how many at once; Lyra refuses any other start.
+- `role list` names the roles, when to use each and what each may write. An empty list is fine: every start works without a role.
 - `status` shows the free memory, the limits already used and the sessions of each role. Start heavy work only where there is room.
 - `task list` shows what an earlier part of this session left open. Go on from there; start nothing twice.
+
+**"Resume orchestrator", "take over" or "이어받아", said to a new session or after its conversation was cleared, asks this session to go on in place of the earlier one.** Run `lyra orchestration take-over`, not `lyra agent restart`: the leads on every Host, their reports and questions and the task list become yours. Read what it prints and the end of the earlier conversation, tell the person in a few lines what you took over, and go on. "Restart the orchestrator" or "다시 켜줘" asks for the old session itself: `lyra agent restart <agent>`, and take nothing over.
 
 ## Three stops with the person
 
@@ -32,13 +34,15 @@ Between the stops, go on without asking. Ask for a decision only on scope, archi
 ## Give work to leads
 
 ```sh
-lyra agent spawn --role <role> - <<'END'
+lyra agent spawn --role <role> --name "<name>" - <<'END'
 <brief>
 END
 ```
 
+- `--name` says the result in two or three words. You and the person speak of the lead by it, never by an id.
 - One lead owns one result from design to proof. Do not cut one result over several leads.
-- `--role` brings the instructions, the limits and the usual Profile and model; add `--profile` or `--model` only to differ from them. When Lyra answers `role-not-held`, that program cannot keep the role's limit: choose another Profile, never a wider role.
+- Take the role whose line on when to use it fits the task. When none fits well, start an ordinary worker: leave `--role` out.
+- `--role` brings the instructions, the limits and the usual Profile, model and effort; add `--profile`, `--model`, `--effort` or `--mode` only to differ from them for this worker. When Lyra answers `role-not-held`, that program cannot keep the role's limit: choose another Profile, never a wider role.
 - A brief holds the goal, the check that says it is done, the files or area it owns, what it must not touch, and what the person decided. Do not copy rules the lead reads anyway.
 - Two leads never own the same files. When they must, let one wait for the other in the task list.
 - Take a lead's own workers' reports from the lead. Do not message a lead's workers, and do not start workers for it.
@@ -63,4 +67,4 @@ After a compaction or a restart, run the three commands at the top before anythi
 
 ## The end
 
-Tell the person, in this order: what is done, what they must look at, what is left open, and which sessions and workspaces still exist. Stop the sessions whose work is over.
+Tell the person, in this order: what is done, what they must look at, what is left open, and which sessions and workspaces still exist, by their names. Stop the sessions whose work is over.
