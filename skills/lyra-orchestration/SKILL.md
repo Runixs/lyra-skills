@@ -105,7 +105,7 @@ Speak of a session by its name and its work: "login tests is running the test su
 lyra orchestration check
 ```
 
-Never loop over `agent list`, `agent read` or sleep. Only when you must go on in the same turn, use `lyra orchestration check --wait --timeout 90`. "nothing yet" means still working, not failed.
+Never loop over `agent list`, `agent read` or sleep, and never hold the turn open with a wait: the line comes by itself. "nothing yet" means still working, not failed.
 
 Each line of a check is printed once and names the command to run next, so act on every line before you end the turn. What a line cannot tell you:
 
