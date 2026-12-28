@@ -1,13 +1,46 @@
 ---
 name: lyra-orchestration
-description: Gives work to other agent sessions in Lyra and gets their results back. Use when the person asks to split work, run agents in parallel, have another agent do or review something and report back, or run work on another Host; or when the person asks this session to go on with an earlier orchestrator or lead ("resume orchestrator", "take over", "이어받아"), or to start an ended one again ("restart", "다시 켜줘"); or when a line that starts with "Lyra:" and ends with "Run lyra orchestration check to read it." appears.
+description: Gives work to other agent sessions in Lyra - hands a task over to a new session for good, or has workers do it and gets their results back. Use when the person asks to hand work over or to make a session for it ("hand off", "핸드오프", "넘겨", "새 세션에서 이어서", "세션 만들어서 시켜", "no answer needed", "회신은 안 받아도 돼"), to split work, run agents in parallel, have another agent do or review something and report back, or run work on another Host; or when the person asks this session to go on with an earlier orchestrator or lead ("resume orchestrator", "take over", "이어받아"), or to start an ended one again ("restart", "다시 켜줘"); or when a line that starts with "Lyra:" and ends with "Run lyra orchestration check to read it." appears.
 ---
 
 # Give work to other agents in Lyra
 
-You stay responsible for the result. Work that takes you a few minutes, do yourself.
+Work that takes you a few minutes, do yourself.
 
 An agent that was given its task by another agent follows the `[Lyra]` lines of its first message; it needs this skill only when that task asks it to start agents of its own.
+
+## First: a handoff or a worker
+
+Decide this before every start, from what the person said about the result:
+
+| The person says | It is | Start it with |
+|---|---|---|
+| "hand off", "핸드오프", "넘겨", "새 세션에서 이어서", "make a session for this", or that no answer is needed ("회신은 안 받아도 돼", "you need not wait for it") | a **handoff**: the new session belongs to the person, who goes on with it there | `lyra agent spawn --handoff` |
+| "have it report back", "tell me what it finds", "결과 알려줘", "split this up", "get a review", or you need the result to finish your own task | a **worker**: it works for you, you answer for the result | `lyra agent spawn`, as under Start |
+
+That no answer is needed decides it, whatever else the sentence says. When nothing they said decides it, start a worker.
+
+Here, in this session's own workspace:
+
+```sh
+lyra agent spawn --handoff --name "<name>" - <<'END'
+<task>
+END
+```
+
+The person named another project: it goes there, in a new workspace.
+
+```sh
+lyra agent spawn --handoff --project <project> --new --name "<name>" - <<'END'
+<task>
+END
+```
+
+- The task is all the new session gets: the goal, what is known and decided, the files and branches it is about, what is left to do. Do not write how to report or whom to ask: it reports to nobody and talks with the person.
+- `--project`, `--workspace`, `--host`, `--role`, `--profile` and the other options are those of a worker, under Start. A project the person names is always in the command, with `--new`, or `--workspace <name>` for one of its workspaces; without it the session starts in this project and reads the wrong code.
+- Tell the person its name and where it is, and you are done with it: no wait, no `check`, no `agent read` to see how it goes. Do not go on with the same work here.
+
+The rest of this skill is about workers. You stay responsible for what they do.
 
 ## Go on with an earlier session's work
 
@@ -100,7 +133,7 @@ lyra agent send <agent> "<more work>"
 lyra agent stop <agent>
 ```
 
-`agent send` types into the worker now. The answer to a question sent this way is no report: wait as above, and when the line says its turn ended, read the answer with the `lyra agent read <agent> --conversation` it names; without `--conversation` you may not see it. When all is in, tell the person what each worker did, what you checked yourself, and which workspaces are left. Remove a workspace only when its work is merged or the person says so.
+`agent send` types into the worker now. The answer to a question sent this way is no report: wait as above, and when the line says its turn ended, read the answer with the `lyra agent read <agent> --conversation --last 1` it names (the last turn, long tool output shortened; when it begins with a prompt that is not yours, somebody wrote to the worker since: ask for `--last 2` or more; without `--last` the whole conversation); without `--conversation` you may not see it. When all is in, tell the person what each worker did, what you checked yourself, and which workspaces are left. Remove a workspace only when its work is merged or the person says so.
 
 ## More
 

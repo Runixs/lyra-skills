@@ -1,6 +1,6 @@
 ---
 name: lyra-cli
-description: Drives the Lyra app from the command line with `lyra` - projects, workspaces, agent sessions, terminals, files and Git, the Inbox, Hosts, settings, issues and automations. Use when the person asks for something in Lyra, such as switching a Host's agents or Profiles on or off, making or removing a workspace, opening or reading a session or terminal, putting one below or beside this session, running something on another Host, reaching a blocked HTTPS destination through the computer, forwarding a port, changing a Lyra setting, looking at or working a web page in a browser tab, or handing an issue to an agent. To give work to other agents and get results back, or to go on with the work of an earlier orchestrator session, use lyra-orchestration.
+description: Drives the Lyra app from the command line with `lyra` - projects, workspaces, agent sessions, terminals, files and Git, the Inbox, Hosts, settings, issues and automations. Use for “이걸 스킬로 만들어 줘” or “make this a skill”, or when the person asks for something in Lyra, such as switching a Host's agents or Profiles on or off, making or removing a workspace, opening or reading a session or terminal, putting one below or beside this session, running something on another Host, reaching a blocked HTTPS destination through the computer, forwarding a port, changing a Lyra setting, looking at or working a web page in a browser tab, or handing an issue to an agent. To hand work over to a new session (핸드오프, 넘겨, 회신 안 받아도 돼), to give work to other agents and get results back, or to go on with the work of an earlier orchestrator session, use lyra-orchestration.
 ---
 
 # Lyra from the command line
@@ -20,6 +20,12 @@ description: Drives the Lyra app from the command line with `lyra` - projects, w
 - Your computer → service on the SSH Host. Use `lyra host forward` on the computer.
 
 Read `references/hosts.md` for both directions, commands, limits and recovery.
+
+## Make this a skill
+
+If nothing here is worth teaching another session, say so first and stop. Read the project's current rules, skills and scripts. Keep only what they do not already say and what the files still bear out. Leave out names, paths, numbers and secrets specific to this session.
+
+Prefer improving an existing skill. Write the whole proposed folder in a temporary place, with a name and description in the header of `SKILL.md`. Hand it over with `lyra asset draft add <folder> --why "<what this helps with>"`. For a change, add `--changes <skill>`. For a revision, add `--to <draft> --said "<requested change>"`. Tell the person where to read it in Assets or with `lyra asset draft show <draft>`. Leave use and installation to the person.
 
 ## Find things
 
@@ -98,6 +104,7 @@ Add, change or remove a role only when the person asks.
 lyra agent spawn --profile <profile> --name "<name>" "<task>"
 lyra agent spawn --profile <profile> --project <project> --workspace <name> "<task>"
 lyra agent rename <agent> "<name>"
+lyra agent read <agent> --conversation --last 1
 lyra agent read <agent> --conversation
 lyra agent read <agent> --conversation --earlier 1
 lyra agent read <agent> --screen
@@ -109,7 +116,7 @@ lyra terminal read <terminal> --screen
 lyra terminal close <terminal>
 ```
 
-`--earlier 1` reads the conversation a session was in before it was cleared. Without `--profile` a spawn from a session runs on that session's own Profile. An agent you spawn from a Lyra session reports to you: read lyra-orchestration before you start one. Type into, stop or close only what you started, unless the person names another.
+`--earlier 1` reads the conversation a session was in before it was cleared. Without `--profile` a spawn from a session runs on that session's own Profile. An agent you spawn from a Lyra session is a worker of yours and reports to you; with `--handoff` the new session belongs to the person and reports to nobody. Which of the two the person wants, lyra-orchestration says: read it before you start one. Type into, stop or close only what you started, unless the person names another.
 
 A long task or message goes through standard input: give `-` in its place.
 

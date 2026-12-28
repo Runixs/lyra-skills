@@ -4,7 +4,7 @@ Look before you act:
 
 ```sh
 lyra agent show <agent>
-lyra agent read <agent> --conversation
+lyra agent read <agent> --conversation --last 1
 lyra workspace git <workspace>
 ```
 
@@ -19,6 +19,7 @@ lyra workspace git <workspace>
 | Its Host is not connected in `lyra host list` | The worker goes on there, and its report comes when the Host is back. Do not start a second one. Tell the person |
 
 - The session that gave out the work ended, not a worker: a new session goes on in its place with `lyra orchestration take-over`; only when the person wants the old one itself back, restart it.
+- When `--last 1` begins with a prompt that is not yours, somebody wrote to the worker after the turn you look for: read `--last 2` or more.
 - Never start a replacement while the first may still write to the same workspace. `lyra agent stop <agent>` first, and see that it says `stopped`.
 - A send that exits 3 may have arrived: read the agent before you send again.
 - A spawn whose answer was lost: run it again with the same `--request-id`. Give one from the start when that matters.
