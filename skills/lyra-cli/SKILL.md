@@ -108,7 +108,8 @@ lyra agent read <agent> --conversation --last 1
 lyra agent read <agent> --conversation
 lyra agent read <agent> --conversation --earlier 1
 lyra agent read <agent> --screen
-lyra agent send <agent> "<words>"
+lyra agent send <agent> "<correction now>"
+lyra agent send --after-turn <agent> "<more work when finished>"
 lyra agent stop <agent>
 lyra terminal open --dir <folder>
 lyra terminal write <terminal> "<command>" --enter

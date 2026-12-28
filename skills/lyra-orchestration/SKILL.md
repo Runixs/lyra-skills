@@ -1,11 +1,24 @@
 ---
 name: lyra-orchestration
-description: Gives work to other agent sessions in Lyra - hands a task over to a new session for good, or has workers do it and gets their results back. Use when the person asks to hand work over or to make a session for it ("hand off", "핸드오프", "넘겨", "새 세션에서 이어서", "세션 만들어서 시켜", "no answer needed", "회신은 안 받아도 돼"), to split work, run agents in parallel, have another agent do or review something and report back, or run work on another Host; or when the person asks this session to go on with an earlier orchestrator or lead ("resume orchestrator", "take over", "이어받아"), or to start an ended one again ("restart", "다시 켜줘"); or when a line that starts with "Lyra:" and ends with "Run lyra orchestration check to read it." appears.
+description: Gives work to other agent sessions in Lyra - hands a task over to a new session for good, or has workers do it and gets their results back. For “전해 줘”, “전달해” or “tell a session”, use this before touching files. Send by name through the Lyra CLI and leave edits to the recipient. Use to hand work over or create a session ("hand off", "핸드오프", "넘겨", "새 세션에서 이어서", "세션 만들어서 시켜", "no answer needed", "회신은 안 받아도 돼"), to split work, run sessions in parallel ("세션으로 나눠", "동시에 시켜"), ask a worker to build or review and report back, or work on another Host. Use lyra agent send --after-turn for extra work ("끝나면") or lyra agent send for a correction. Also use to take over a lead’s work ("resume orchestrator", "take over", "이어받아"), restart an ended session ("restart", "다시 켜줘") or act on a line starting with "Lyra:" and ending with "Run lyra orchestration check to read it."
 ---
 
 # Give work to other agents in Lyra
 
-Work that takes you a few minutes, do yourself.
+When asked to run independent parts in parallel sessions, start them all with `lyra agent spawn` before reading any report. Use Lyra sessions so the person can open each one.
+
+When asked to tell an existing session something, send it the words once by name and leave the work to it, even a small edit. Keep quoted text as written. Find the recipient with `lyra agent list` if needed. Your program’s own session list can include unrelated sessions with similar names.
+
+For extra work that can wait (“끝나면 이것도 해”) put `--after-turn` on the command, for a correction now (“그거 말고 이렇게 해”) omit it to keep the command running, and answer a waiting question immediately with `lyra orchestration send --reply`.
+
+```sh
+lyra agent send --after-turn <name> "<more work when finished>"
+lyra agent send <name> "<correction now>"
+```
+
+Putting “when finished” in the text alone delivers it immediately.
+
+Work that takes you a few minutes, do yourself unless the person asked you to give it to a session.
 
 An agent that was given its task by another agent follows the `[Lyra]` lines of its first message; it needs this skill only when that task asks it to start agents of its own.
 
@@ -129,11 +142,11 @@ lyra workspace read <workspace> <path>
 ## More work, and the end
 
 ```sh
-lyra agent send <agent> "<more work>"
+lyra agent send --after-turn <agent> "<more work>"
 lyra agent stop <agent>
 ```
 
-`agent send` types into the worker now. The answer to a question sent this way is no report: wait as above, and when the line says its turn ended, read the answer with the `lyra agent read <agent> --conversation --last 1` it names (the last turn, long tool output shortened; when it begins with a prompt that is not yours, somebody wrote to the worker since: ask for `--last 2` or more; without `--last` the whole conversation); without `--conversation` you may not see it. When all is in, tell the person what each worker did, what you checked yourself, and which workspaces are left. Remove a workspace only when its work is merged or the person says so.
+The answer to a question sent this way is no report: wait as above, and when the line says its turn ended, read the answer with the `lyra agent read <agent> --conversation --last 1` it names (the last turn, long tool output shortened; when it begins with a prompt that is not yours, somebody wrote to the worker since: ask for `--last 2` or more; without `--last` the whole conversation); without `--conversation` you may not see it. When all is in, tell the person what each worker did, what you checked yourself, and which workspaces are left. Remove a workspace only when its work is merged or the person says so.
 
 ## More
 
