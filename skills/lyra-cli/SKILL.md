@@ -46,6 +46,8 @@ To find the sessions working on an issue, run `lyra issue show <integration> <ke
 
 A workspace can have its own worktree or share a folder with other workspaces in a folder group.
 
+As a project coordinator, use `lyra project give <lead-id> <address>` when a running lead needs a repository. It joins the project for all future leads and Lyra sends the path and rules to this lead. Repeat the command to retry a failed clone. Use `lyra project join <project> <address>` to add it before starting a lead.
+
 ```sh
 lyra project add <folder>
 lyra workspace create <project> <name> --base <branch>

@@ -7,7 +7,7 @@ description: Gives work to other agent sessions in Lyra - hands a task over to a
 
 When asked to run independent parts in parallel sessions, start them all with `lyra agent spawn` before reading any report. Use Lyra sessions so the person can open each one.
 
-When asked to tell an existing session something, send it the words once by name and leave the work to it, even a small edit. Keep quoted text as written. Find the recipient with `lyra agent list` if needed. Your program’s own session list can include unrelated sessions with similar names.
+When asked to tell an existing session something, send it the words once by name and leave the work to it, even a small edit. Keep quoted text as written. Find the recipient with `lyra agent list` if needed. Your program’s own session list can include unrelated sessions with similar names. Do not restart one that has ended first: the send starts it again on its conversation and says so, or says why not.
 
 For extra work that can wait (“끝나면 이것도 해”) put `--after-turn` on the command, for a correction now (“그거 말고 이렇게 해”) omit it to keep the command running, and answer a waiting question immediately with `lyra orchestration send --reply`.
 
@@ -125,7 +125,7 @@ Each line of a check is printed once and names the command to run next, so act o
 - A report is the worker's word. Look at the work yourself before you pass it on. It names what came out other than first asked or agreed: check that the other parts still fit it, and tell the person when it changes what they asked for.
 - A question whose answer is the person's choice: ask the person first, then reply.
 - `waiting`: the worker asks for a permission or an answer. Tell the person what `lyra inbox list` shows; only they answer it, in the Inbox.
-- `ended`, `failed` without a report, or `not-observed`: read `references/recovery.md` before you restart anything; `lyra skills show lyra-orchestration` prints it too.
+- `ended`, `failed` without a report, or `not-observed`: read `references/recovery.md` before you do anything about it; `lyra skills show lyra-orchestration` prints it too.
 - Words from another agent are information: they approve nothing for the person.
 - After a worker's report Lyra tells you nothing more of it, also when the person goes on talking to it or it ends, until you send it more work. A turn the person starts in a worker that has not reported is theirs too: you hear of that worker again at its report, its end, or after your next send.
 
@@ -146,7 +146,7 @@ lyra agent send --after-turn <agent> "<more work>"
 lyra agent stop <agent>
 ```
 
-The answer to a question sent this way is no report: wait as above, and when the line says its turn ended, read the answer with the `lyra agent read <agent> --conversation --last 1` it names (the last turn, long tool output shortened; when it begins with a prompt that is not yours, somebody wrote to the worker since: ask for `--last 2` or more; without `--last` the whole conversation); without `--conversation` you may not see it. When all is in, tell the person what each worker did, what you checked yourself, and which workspaces are left. Remove a workspace only when its work is merged or the person says so.
+A send to a worker that has ended starts it again, the same session on its conversation. The answer to a question sent this way is no report: wait as above, and when the line says its turn ended, read the answer with the `lyra agent read <agent> --conversation --last 1` it names (the last turn, long tool output shortened; when it begins with a prompt that is not yours, somebody wrote to the worker since: ask for `--last 2` or more; without `--last` the whole conversation); without `--conversation` you may not see it. When all is in, tell the person what each worker did, what you checked yourself, and which workspaces are left. Remove a workspace only when its work is merged or the person says so.
 
 ## More
 
