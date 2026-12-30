@@ -149,12 +149,14 @@ lyra tabs split <group> <tab> <pane> down --shell <terminal>
 ## Room left
 
 ```sh
+lyra usage
+lyra --json usage
 lyra status
 lyra --json status
 lyra status --host <host>
 ```
 
-`lyra status` prints each Host's sessions by state, memory, processor, disks, workspace sizes and each agent program's 5-hour and weekly use per account. A limit that could not be read says why and has no number; do not guess one. Where a plugin shows usage, a `usage` line with what it published stands in place of the programs' limits. Before starting several sessions, pick the Host and program with room. `lyra mcp-server` offers the same as the read-only MCP tool `lyra_status`, for a program that reads tools rather than commands.
+`lyra status` prints each Host's sessions by state, memory, processor, disks, workspace sizes and each agent program's 5-hour and weekly use per account. A limit that could not be read says why and has no number; do not guess one. For limits alone use `lyra usage`. Where a plugin offers usage, it replaces the programs' limits. A Host asks the person's computer for the shared budget. Read `usedUsd`, `limitUsd`, `leftUsd`, `usedPercent` and `atMs` in `lyra --json usage` or under `budget` in the status report. Count it once. If stale, check the reason before relying on it. An absent limit or a disconnected computer gives no balance. Before starting several sessions, pick the Host and program with room. `lyra mcp-server` offers the same as the read-only MCP tool `lyra_status`, for a program that reads tools rather than commands.
 
 ## What waits for the person
 
