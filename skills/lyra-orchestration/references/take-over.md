@@ -4,8 +4,10 @@ A session that gave out work was closed, or its conversation was cleared, and it
 
 | The person says | They mean | Do |
 |---|---|---|
-| "resume orchestrator", "take over", "go on with its work", "이어받아", "이어서 해줘" | **this** session goes on in its place; the old one stays as it is | `lyra orchestration take-over` |
-| "restart the orchestrator", "start it again", "다시 켜줘", "되살려줘" | the **old** session itself runs again; this one takes nothing | find it with `lyra agent list`, then `lyra agent restart <agent>` |
+| "resume coordinator", "take over", "go on with its work", "코디네이터 일을 이어받아", "이어받아", "이어서 해줘" | **this** session goes on in its place; the old one stays as it is | `lyra orchestration take-over` |
+| "restart the coordinator", "start it again", "다시 켜줘", "되살려줘" | the **old** session itself runs again; this one takes nothing | find it with `lyra agent list`, then `lyra agent restart <agent>` |
+
+The earlier role name means the same thing: "resume orchestrator", "take over the orchestrator" and "오케스트레이터 일을 이어받아" all ask for take-over. "Restart the orchestrator" still asks to restart the earlier session.
 
 The first:
 

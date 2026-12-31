@@ -1,11 +1,11 @@
 ---
 name: lyra-orchestration
-description: Gives work to other agent sessions in Lyra - hands a task over to a new session for good, or has workers do it and gets their results back. A session ("세션") the person asks for is one they can see and talk to, not your own subagent. For “전해 줘”, “전달해” or “tell a session”, use this before touching files. Send by name with the Lyra CLI; the recipient edits. Use to hand work over or create a session ("hand off", "핸드오프", "넘겨", "새 세션에서 이어서", "세션 만들어서 시켜", "no answer needed", "회신은 안 받아도 돼"), to split work, run sessions in parallel ("세션으로 나눠", "동시에 시켜"), ask a worker, another model ("다른 모델한테") or a role ("@" and its name) to build or review and report back, or work in a new workspace or on another Host. Use lyra agent send --after-turn for extra work ("끝나면") or lyra agent send for a correction. Also use to take over a lead’s work ("resume orchestrator", "take over", "이어받아"), restart an ended session ("restart", "다시 켜줘") or act on a line starting with "Lyra:" and ending with "Run lyra orchestration check to read it."
+description: Gives work to other agent sessions in Lyra - hands a task over to a new session for good, or has a Lead or workers do it and gets their results back. A session ("세션") the person asks for is one they can see and talk to, not your own subagent. For “전해 줘”, “전달해” or “tell a session”, use this before touching files. Send by name with the Lyra CLI; the recipient edits. Use to hand work over or create a session ("hand off", "핸드오프", "넘겨", "새 세션에서 이어서", "세션 만들어서 시켜", "no answer needed", "회신은 안 받아도 돼"), to split work, give out several features or fixes ("하나씩 맡겨", "나눠서 맡겨"), run sessions in parallel ("세션으로 나눠", "동시에 시켜"), ask a worker, another model ("다른 모델한테") or a role ("@" and its name) to build or review and report back, or work in a new workspace or on another Host. Use lyra agent send --after-turn for extra work ("끝나면") or lyra agent send for a correction. Also use to take over a Coordinator’s work ("resume coordinator", "resume orchestrator", "take over the orchestrator", "코디네이터 일을 이어받아", "오케스트레이터 일을 이어받아", "take over", "이어받아"), restart an ended session ("restart", "다시 켜줘") or act on a line starting with "Lyra:" and ending with "Run lyra orchestration check to read it."
 ---
 
 # Give work to other agents in Lyra
 
-When asked to run independent parts in parallel sessions, start them all with `lyra agent spawn` before reading any report. Use Lyra sessions so the person can open each one.
+When asked to run independent parts in parallel sessions, start them all before reading any report: `lyra agent spawn --lead` for a part that has to be designed and built, `lyra agent spawn` for a simple one. Use Lyra sessions so the person can open each one.
 
 A name with "@" is a role, not a session: list the roles with `lyra role list` and start a worker in it with `--role <role>` (below).
 
@@ -24,23 +24,42 @@ Work that takes you a few minutes, do yourself unless the person asked you to gi
 
 An agent that was given its task by another agent follows the `[Lyra]` lines of its first message; it needs this skill only when that task asks it to start agents of its own.
 
-## First: a worker or a handoff
+## First: a Lead, a Worker or a handoff
 
-Decide this before every start, from what the person said about the result:
+Decide this before every start. First, from what the person said about the result:
 
 | The person says | It is | Start it with |
 |---|---|---|
-| "have it report back", "tell me when it is done", "결과 알려줘", "끝나면 알려줘", "split this up", "get a review", that it is to ask you something, or you need the result to finish your own task | a **worker**: it works for you, you answer for the result | `lyra agent spawn` |
+| "have it report back", "tell me when it is done", "결과 알려줘", "끝나면 알려줘", "split this up", "get a review", that it is to ask you something, or you need the result to finish your own task | a **Lead or a Worker**: it works for you, you answer for the result | the next table |
 | "hand off", "핸드오프", "넘겨", "새 세션에서 이어서", "make a session for this", or that no answer is needed ("회신은 안 받아도 돼", "you need not wait for it") | a **handoff**: the new session belongs to the person, who goes on with it there | `lyra agent spawn --handoff` |
 
-That no answer is needed decides it, whatever else the sentence says. When nothing they said decides it, start a worker.
+That no answer is needed decides it, whatever else the sentence says. When nothing they said decides it, it works for you.
 
-The person wants this session to go on with an earlier one's work ("resume orchestrator", "take over", "이어받아"), or an ended session to run again ("restart", "다시 켜줘"): read `references/take-over.md` first, and start no new workers.
+Then, for what works for you, from the piece of work. The person sees which one it is beside its name:
+
+| The piece | It is | Start it with |
+|---|---|---|
+| has to be thought through, built and checked: a feature, a fix whose cause is not known, a change of several files | a **Lead**: it designs and builds the whole piece itself and calls its own reviewer | `lyra agent spawn --lead` |
+| is one simple step: a question, a look through files, a review, one text or test file, a small edit | a **Worker** | `lyra agent spawn` |
+
+In doubt, a Lead. Give it the whole piece: do not split one piece into design, build and review, and start no reviewer for it. When another agent gave you your own task, what you start is a Worker. Below, "worker" means both.
+
+The person wants this session to go on with an earlier one's work ("resume coordinator", "resume orchestrator", "take over the orchestrator", "코디네이터 일을 이어받아", "오케스트레이터 일을 이어받아", "take over", "이어받아"), or an ended session to run again ("restart", "다시 켜줘"): read `references/take-over.md` first, and start no new workers.
 
 ## Start workers, then end your turn
 
 1. Run `lyra role list`. When the line of a role fits the task, add `--role <role>` to the start.
-2. Start every worker that can start now, one command for each, in the foreground:
+2. Start every worker that can start now, one command for each, in the foreground.
+
+   A Lead, for a feature or a fix:
+
+```sh
+lyra agent spawn --lead --name "<name>" - <<'END'
+<task>
+END
+```
+
+   A Worker, for one simple step:
 
 ```sh
 lyra agent spawn --name "<name>" - <<'END'
