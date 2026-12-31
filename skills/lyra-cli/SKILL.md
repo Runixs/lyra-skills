@@ -38,7 +38,7 @@ lyra agent list
 lyra terminal list
 ```
 
-These print the rows of every connected Host. A row of another Host says `host <id>`, and one about a session holds it in its command: give that id with `--host` to every command about that row.
+These print the rows of every connected Host. `lyra agent list` shows active work in this project, including the description from `agent spawn --description` or the first line of the task. Use `lyra agent list --all` for history and other projects. The last field shows how to send mail. A row of another Host says `host <id>`, and one about a session holds it in its command: give that id with `--host` to every command about that row.
 
 To find the sessions working on an issue, run `lyra issue show <integration> <key>`. Use `--refresh` to read its current state. Use `lyra issue transitions <integration> <key>` for the Jira choices available now. The show command lists each linked workspace and the state of each agent session in it.
 
@@ -87,7 +87,7 @@ Check the row's `on` or `off` in the result. Switching off prevents new starts. 
 
 ## Roles
 
-A role is a template for a session, apart from the Profile that runs it: when to use it, its instructions, what it may write and its usual Profile, model and effort. A session starts with a role or without one, and may start others either way.
+A role is a template for a session, apart from the Profile that runs it: when to use it, its instructions, what it may write and its usual Profile, model and effort. A session starts with a role or without one, and that changes nothing about whether it may start others.
 
 ```sh
 lyra role list
