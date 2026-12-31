@@ -11,7 +11,7 @@ A name with "@" is a role, not a session: list the roles with `lyra role list` a
 
 When asked to tell an existing session something, send it the words once by name and leave the work to it, even a small edit. Keep quoted text as written. Find the recipient with `lyra agent list` if needed. Your program’s own session list can include unrelated sessions with similar names. Do not restart one that has ended first: the send starts it again on its conversation and says so, or says why not.
 
-For extra work that can wait (“끝나면 이것도 해”) put `--after-turn` on the command, for a correction now (“그거 말고 이렇게 해”) omit it to keep the command running, and answer a waiting question immediately with `lyra orchestration send --reply`.
+For extra work that can wait (“끝나면 이것도 해”) put `--after-turn` on the command, for a correction now (“그거 말고 이렇게 해”) omit it to keep the command running, and answer a question immediately with the `lyra orchestration send --reply <id> "<answer>"` command printed by the check. If the worker only wrote a question in its last turn, there is no question id. Answer with `lyra agent send <name> "<answer>"`.
 
 ```sh
 lyra agent send --after-turn <name> "<more work when finished>"
@@ -48,7 +48,9 @@ lyra agent spawn --name "<name>" - <<'END'
 END
 ```
 
-   What the person named goes into that same command, before `--name`:
+   When the worker must ask you something, put this in its task with the question filled in: `Run lyra orchestration send --type question --wait "<question>" in your shell and use the answer it prints.` A question written only as text sends no mail. The worker asks you, never the person.
+
+   What the person named goes into the spawn command, before `--name`:
 
    | They named | Add | Where the word comes from |
    |---|---|---|
@@ -70,7 +72,7 @@ Never:
 
 About the start:
 
-- The worker knows nothing of your conversation. Its first line says in one sentence what this worker brings back: Lyra shows that line, with the name, to the other workers. Then write the goal, the files it may change, how it is checked, what it may decide itself and what it has to ask you ("ask me", never "ask the user": the worker talks with you, not with the person). Lyra adds how to report and ask.
+- The worker knows nothing of your conversation. Its first line says in one sentence what this worker brings back: Lyra shows that line, with the name, to the other workers. Then write the goal, the files it may change, how it is checked, what it may decide itself and what it has to ask you. Lyra adds how to report and ask.
 - Lyra tells each worker which others you have at work and on what, also when one joins later, and they write to each other without you. When two parts connect, say in both tasks which worker decides the shape between them, such as the fields of an answer or a file's format: the one who makes it. Workers whose parts do not connect need no word about it.
 - `--name` is what the person sees the worker called, in the lists, the tabs and every line about it: two or three words for its work, unlike every other session's, such as `login tests`. Commands take that name in place of `<agent>`; when two sessions share one, Lyra refuses it and prints both.
 - With no `--project`, `--workspace` or `--dir` the worker works in your workspace: the same folder, branch and files as you. This is the usual place, also for several workers that change files, as long as each task names files no other agent changes.
