@@ -11,7 +11,7 @@ lyra terminal send-file <terminal> <file> --host <host>
 
 - Inside a Host (a WSL distribution or a server) `lyra host list` prints the Hosts of the computer that Host is linked to: the line ending `this Host` is the machine you are on, and `--host computer` is that computer.
 - A folder belongs to its Host: give a path as that Host writes it.
-- `lyra --host <host> agent spawn` typed in a workspace, with no `--dir`, makes a new workspace of the same project on that Host, from your branch or `--base`, and starts the agent in it. A project that is not there is refused with the `project clone` line that puts it there.
+- `lyra --host <host> agent spawn` typed in a workspace, with no `--dir`, opens the same workspace name and branch in that project on the other Host. A new branch starts from `--base` or the branch fetched from `origin`. Uncommitted changes stay on their Host. A project that is not there is refused with the `project clone` line that puts it there.
 - A login may ask the person for a password or a code. Let them answer in Lyra; never ask for it in the chat.
 - `lyra host add ssh` and `lyra host add wsl` install Lyra's engine there. Run them only when the person asked for that machine.
 - On a Windows PC with a WSL Host, `lyra host add ssh` adds the Host to the computer with the Windows SSH configuration, also when typed inside the distribution. `ssh <name>` inside reads the distribution's own configuration: `lyra host ssh-share` lists the Windows names it lacks, and `--write` writes them there (names only, no keys) only when the person asked.
